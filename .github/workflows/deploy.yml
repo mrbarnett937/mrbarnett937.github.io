@@ -1,0 +1,51 @@
+name: deploy
+
+# Publishes the portfolio to GitHub Pages.
+# On Dec 31 (and on any build after that date) it first strips the Catalyst
+# Fund I figures from the page and commits that change.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 31 12 *"   # Dec 31, 06:00 UTC = midnight Central
+    - cron: "0 18 31 12 *"  # backup run the same day in case the first is delayed
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Remove Catalyst figures on or after Dec 31, 2026
+        run: |
+          if [ "$(date -u +%Y%m%d)" -ge 20261231 ]; then
+            python3 scripts/remove_catalyst_figures.py index.html
+            if ! git diff --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -am "Remove Catalyst Fund I figures (scheduled Dec 31)"
+              git push
+            fi
+          else
+            echo "Before Dec 31, 2026: figures stay"
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
