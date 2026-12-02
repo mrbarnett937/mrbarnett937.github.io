@@ -85,45 +85,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 <body>
 <header class="band wrap">
   <h1>Donald A. Barnett II</h1>
-  <p class="lede">Development underwriting, capital advisory and diligence. I build my own pro formas, I've worked inside a sponsor's acquisitions and capital-markets seat, and I bring an Army veteran's and an enterprise architect's discipline to deal execution. Below: a live development model, then the deal work behind it.</p>
+  <p class="lede">Development underwriting, capital advisory and diligence. I build my own pro formas, I've worked inside a sponsor's acquisitions and capital-markets seat, and I bring an Army veteran's and an enterprise architect's discipline to deal execution. Below: the deal work, then a live development model.</p>
   <div class="links"><a href="https://github.com/mrbarnett937/multifamily-dev-underwriting">Underwriting toolkit on GitHub</a><span>Cedar Hill, TX</span></div>
 </header>
-<nav class="scroll" aria-label="Sections"><a href="#model">Live model</a><a href="#cases">Case files</a><a href="#capital">Capital and diligence</a><a href="#toolkit">How the model is built</a><a href="#background">Background</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#cases">Case files</a><a href="#model">Live model</a><a href="#capital">Capital and diligence</a><a href="#toolkit">How the model is built</a><a href="#background">Background</a></nav>
 
-<section class="band wrap" id="model">
-  <h2>What moves a Sun Belt development deal</h2>
-  <p class="lede">Hypothetical 300-unit garden-style project, $219K per unit, 60% construction loan, sale in year five. Move rent growth and the exit cap and watch levered IRR. Every cell is a full re-run of the tested engine in the GitHub toolkit, so the numbers here match the Excel model exactly.</p>
-  <div class="howto"><b>How to use it:</b> drag the <b>rent growth</b> and <b>exit cap</b> sliders below, or click any square in the colored grid. The green panel updates instantly. Green squares are stronger returns and red squares are losses. The list under the grid shows the fixed assumptions behind every square.</div>
-  <div class="tool" style="margin-top:22px">
-    <div>
-      <div class="result" aria-live="polite">
-        <div class="lab">Levered IRR, project equity</div>
-        <div class="big" id="irr">13.3%</div>
-        <div class="kpis">
-          <div>LP IRR after promote<b id="lp">12.7%</b></div>
-          <div>GP IRR with promote<b id="gp">18.6%</b></div>
-          <div>Equity multiple<b id="em">1.80x</b></div>
-          <div>Levered profit<b id="pf">$21.1M</b></div>
-          <div>Sale price<b id="sp">$86.0M</b></div>
-          <div>Per unit<b id="pu">$287K</b></div>
-        </div>
-      </div>
-      <div class="ctl"><label for="rg">Annual rent growth <output id="rgo">3.00%</output></label>
-        <input type="range" id="rg" min="0" max="24" step="1" value="12"></div>
-      <div class="ctl"><label for="ec">Exit cap rate (forward NOI) <output id="eco">5.250%</output></label>
-        <input type="range" id="ec" min="0" max="16" step="1" value="6"></div>
-      <p class="note">Base case: 3.00% growth, 5.25% cap. The untrended yield on cost is 5.82%, only 57 bp over the exit cap, so this deal needs rent growth to work. That's the point of the exercise.</p>
-    </div>
-    <div>
-      <div id="heat" class="heat" role="grid" aria-label="Levered IRR by rent growth and exit cap"></div>
-      <div class="legend"><span>Rows: rent growth. Columns: exit cap. Click a cell.</span><span>Loss</span><i></i><span>20%+</span></div>
-      <div class="assume" id="assume"></div>
-    </div>
-  </div>
-  <p class="note">Hypothetical deal for illustration. Not a Rosewood project, not one of my transactions, not an offer of securities.</p>
-</section>
-
-<section class="band wrap sec" id="cases">
+<section class="band wrap" id="cases">
   <h2>Case files</h2>
   <p class="lede">Real deals I worked, with figures taken from the underlying documents.</p>
 
@@ -156,6 +123,39 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
       <div class="take"><b>What it taught me:</b> financing was 23% of total cost. On a 12-home build with an 18-month sell-out, carry and the draw schedule move the margin as much as the build cost does, which is why I added the close-to-cash schedule.</div>
     </div>
   </article>
+</section>
+
+<section class="band wrap sec" id="model">
+  <h2>What moves a Sun Belt development deal</h2>
+  <p class="lede">Hypothetical 300-unit garden-style project, $219K per unit, 60% construction loan, sale in year five. Move rent growth and the exit cap and watch levered IRR. Every cell is a full re-run of the tested engine in the GitHub toolkit, so the numbers here match the Excel model exactly.</p>
+  <div class="howto"><b>How to use it:</b> drag the <b>rent growth</b> and <b>exit cap</b> sliders below, or click any square in the colored grid. The green panel updates instantly. Green squares are stronger returns and red squares are losses. The list under the grid shows the fixed assumptions behind every square.</div>
+  <div class="tool" style="margin-top:22px">
+    <div>
+      <div class="result" aria-live="polite">
+        <div class="lab">Levered IRR, project equity</div>
+        <div class="big" id="irr">13.3%</div>
+        <div class="kpis">
+          <div>LP IRR after promote<b id="lp">12.7%</b></div>
+          <div>GP IRR with promote<b id="gp">18.6%</b></div>
+          <div>Equity multiple<b id="em">1.80x</b></div>
+          <div>Levered profit<b id="pf">$21.1M</b></div>
+          <div>Sale price<b id="sp">$86.0M</b></div>
+          <div>Per unit<b id="pu">$287K</b></div>
+        </div>
+      </div>
+      <div class="ctl"><label for="rg">Annual rent growth <output id="rgo">3.00%</output></label>
+        <input type="range" id="rg" min="0" max="24" step="1" value="12"></div>
+      <div class="ctl"><label for="ec">Exit cap rate (forward NOI) <output id="eco">5.250%</output></label>
+        <input type="range" id="ec" min="0" max="16" step="1" value="6"></div>
+      <p class="note">Base case: 3.00% growth, 5.25% cap. The untrended yield on cost is 5.82%, only 57 bp over the exit cap, so this deal needs rent growth to work. That's the point of the exercise.</p>
+    </div>
+    <div>
+      <div id="heat" class="heat" role="grid" aria-label="Levered IRR by rent growth and exit cap"></div>
+      <div class="legend"><span>Rows: rent growth. Columns: exit cap. Click a cell.</span><span>Loss</span><i></i><span>20%+</span></div>
+      <div class="assume" id="assume"></div>
+    </div>
+  </div>
+  <p class="note">Hypothetical deal for illustration. Not a Rosewood project, not one of my transactions, not an offer of securities.</p>
 </section>
 
 <section class="band wrap sec" id="capital">
